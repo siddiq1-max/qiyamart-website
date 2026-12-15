@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "58784903569",
+    "project_id": "qiyammart-85561",
+    "storage_bucket": "qiyammart-85561.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:58784903569:android:9de275145771b9275eea30",
+        "android_client_info": {
+          "package_name": "com.qiyammart.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPyVnrKq7B6DCVakjK3oSGK-3285FyeyU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,7 @@
+firebase/serviceAccountKey.json
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+task-definition.json

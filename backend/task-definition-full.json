@@ -1,0 +1,140 @@
+{
+    "taskDefinitionArn": "arn:aws:ecs:ap-south-1:873593444010:task-definition/qiyammart-backend-task:28",
+    "containerDefinitions": [
+        {
+            "name": "qiyammart-backend-container",
+            "image": "873593444010.dkr.ecr.ap-south-1.amazonaws.com/qiyammart-backend:v13",
+            "cpu": 0,
+            "portMappings": [
+                {
+                    "containerPort": 8000,
+                    "hostPort": 8000,
+                    "protocol": "tcp",
+                    "name": "qiyammart-backend-container-8000-tcp"
+                }
+            ],
+            "essential": true,
+            "environment": [
+                {
+                    "name": "CLOUDINARY_API_KEY",
+                    "value": "324929871211222"
+                },
+                {
+                    "name": "CLOUDINARY_CLOUD_NAME",
+                    "value": "spigki7r"
+                },
+                {
+                    "name": "DB_PORT",
+                    "value": "5432"
+                },
+                {
+                    "name": "DB_USER",
+                    "value": "qiyammart_admin"
+                },
+                {
+                    "name": "DB_NAME",
+                    "value": "qiyammart"
+                },
+                {
+                    "name": "WA_TEMPLATE_OTP",
+                    "value": "qiyammart_otp"
+                },
+                {
+                    "name": "WHATSAPP_PHONE_NUMBER_ID",
+                    "value": "1307178355804150"
+                },
+                {
+                    "name": "DB_HOST",
+                    "value": "qiyammart-db.cb468s6wmt61.ap-south-1.rds.amazonaws.com"
+                },
+                {
+                    "name": "DEBUG",
+                    "value": "False"
+                },
+                {
+                    "name": "REDIS_URL",
+                    "value": "rediss://qiyammart-redis-yiuwcu.serverless.aps1.cache.amazonaws.com:6379"
+                },
+                {
+                    "name": "WHATSAPP_API_VERSION",
+                    "value": "v23.0"
+                }
+            ],
+            "mountPoints": [],
+            "volumesFrom": [],
+            "secrets": [
+                {
+                    "name": "CLOUDINARY_API_SECRET",
+                    "valueFrom": "arn:aws:secretsmanager:ap-south-1:873593444010:secret:qiyammart/cloudinary-a1FIsU"
+                },
+                {
+                    "name": "DB_PASSWORD",
+                    "valueFrom": "arn:aws:secretsmanager:ap-south-1:873593444010:secret:qiyammart/database-gBsI3a:DB_PASSWORD::"
+                },
+                {
+                    "name": "WHATSAPP_ACCESS_TOKEN",
+                    "valueFrom": "arn:aws:secretsmanager:ap-south-1:873593444010:secret:QiyammartWhatsappAccessToken:WHATSAPP_ACCESS_TOKEN::"
+                }
+            ],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/qiyammart-backend-task",
+                    "awslogs-region": "ap-south-1",
+                    "awslogs-stream-prefix": "ecs"
+                },
+                "secretOptions": []
+            },
+            "systemControls": []
+        }
+    ],
+    "family": "qiyammart-backend-task",
+    "taskRoleArn": "arn:aws:iam::873593444010:role/ecsTaskExecutionRole",
+    "executionRoleArn": "arn:aws:iam::873593444010:role/ecsTaskExecutionRole",
+    "networkMode": "awsvpc",
+    "revision": 28,
+    "volumes": [],
+    "status": "ACTIVE",
+    "requiresAttributes": [
+        {
+            "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+        },
+        {
+            "name": "ecs.capability.execution-role-awslogs"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.ecr-auth"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+        },
+        {
+            "name": "ecs.capability.secrets.asm.environment-variables"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.task-iam-role"
+        },
+        {
+            "name": "ecs.capability.execution-role-ecr-pull"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
+        },
+        {
+            "name": "ecs.capability.task-eni"
+        }
+    ],
+    "placementConstraints": [],
+    "compatibilities": [
+        "EC2",
+        "FARGATE",
+        "MANAGED_INSTANCES"
+    ],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "256",
+    "memory": "512",
+    "registeredAt": 1793428746.749,
+    "registeredBy": "arn:aws:iam::873593444010:root"
+}

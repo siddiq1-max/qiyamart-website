@@ -1,0 +1,81 @@
+{
+  "containerDefinitions": [
+    {
+      "name": "qiyammart-backend-container",
+      "image": "873593444010.dkr.ecr.ap-south-1.amazonaws.com/qiyammart-backend:v13",
+      "cpu": 0,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "hostPort": 8000,
+          "protocol": "tcp",
+          "name": "qiyammart-backend-container-8000-tcp"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        {
+          "name": "CLOUDINARY_API_KEY",
+          "value": "324929871211222"
+        },
+        {
+          "name": "CLOUDINARY_CLOUD_NAME",
+          "value": "spigki7r"
+        },
+        {
+          "name": "REDIS_URL",
+          "value": "rediss://qiyammart-redis-yiuwcu.serverless.aps1.cache.amazonaws.com:6379"
+        },
+        {
+          "name": "DB_NAME",
+          "value": "qiyam_mart"
+        },
+        {
+          "name": "DB_USER",
+          "value": "qiyammart_admin"
+        },
+        {
+          "name": "DB_HOST",
+          "value": "qiyammart-db.cb468s6wmt61.ap-south-1.rds.amazonaws.com"
+        },
+        {
+          "name": "DB_PORT",
+          "value": "5432"
+        }
+      ],
+      "mountPoints": [],
+      "volumesFrom": [],
+      "secrets": [
+        {
+          "name": "CLOUDINARY_API_SECRET",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:873593444010:secret:qiyammart/cloudinary-a1FIsU"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:ap-south-1:873593444010:secret:qiyammart/database-gBsI3a"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/qiyammart-backend-task",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "ecs"
+        },
+        "secretOptions": []
+      },
+      "systemControls": []
+    }
+  ],
+  "family": "qiyammart-backend-task",
+  "taskRoleArn": "arn:aws:iam::873593444010:role/ecsTaskExecutionRole",
+  "executionRoleArn": "arn:aws:iam::873593444010:role/ecsTaskExecutionRole",
+  "networkMode": "awsvpc",
+  "volumes": [],
+  "placementConstraints": [],
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "256",
+  "memory": "512"
+}

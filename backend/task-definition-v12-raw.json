@@ -1,0 +1,95 @@
+{
+    "taskDefinitionArn": "arn:aws:ecs:ap-south-1:873593444010:task-definition/qiyammart-backend-task:17",
+    "containerDefinitions": [
+        {
+            "name": "qiyammart-backend-container",
+            "image": "873593444010.dkr.ecr.ap-south-1.amazonaws.com/qiyammart-backend:v10",
+            "cpu": 0,
+            "portMappings": [
+                {
+                    "containerPort": 8000,
+                    "hostPort": 8000,
+                    "protocol": "tcp",
+                    "name": "qiyammart-backend-container-8000-tcp"
+                }
+            ],
+            "essential": true,
+            "environment": [
+                {
+                    "name": "CLOUDINARY_API_SECRET",
+                    "value": "7a8J9CcgVV3gUtnRdwQ0-dminNs"
+                },
+                {
+                    "name": "CLOUDINARY_API_KEY",
+                    "value": "324929871211222"
+                },
+                {
+                    "name": "CLOUDINARY_CLOUD_NAME",
+                    "value": "spigki7r"
+                },
+                {
+                    "name": "REDIS_URL",
+                    "value": "rediss://qiyammart-redis-yiuwcu.serverless.aps1.cache.amazonaws.com:6379"
+                }
+            ],
+            "mountPoints": [],
+            "volumesFrom": [],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/qiyammart-backend-task",
+                    "awslogs-region": "ap-south-1",
+                    "awslogs-stream-prefix": "ecs"
+                },
+                "secretOptions": []
+            },
+            "systemControls": []
+        }
+    ],
+    "family": "qiyammart-backend-task",
+    "taskRoleArn": "arn:aws:iam::873593444010:role/ecsTaskExecutionRole",
+    "executionRoleArn": "arn:aws:iam::873593444010:role/ecsTaskExecutionRole",
+    "networkMode": "awsvpc",
+    "revision": 17,
+    "volumes": [],
+    "status": "ACTIVE",
+    "requiresAttributes": [
+        {
+            "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+        },
+        {
+            "name": "ecs.capability.execution-role-awslogs"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.ecr-auth"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.task-iam-role"
+        },
+        {
+            "name": "ecs.capability.execution-role-ecr-pull"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
+        },
+        {
+            "name": "ecs.capability.task-eni"
+        }
+    ],
+    "placementConstraints": [],
+    "compatibilities": [
+        "EC2",
+        "MANAGED_INSTANCES",
+        "FARGATE"
+    ],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "256",
+    "memory": "512",
+    "registeredAt": 1787291287.385,
+    "registeredBy": "arn:aws:iam::873593444010:root"
+}

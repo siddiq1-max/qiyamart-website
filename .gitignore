@@ -1,0 +1,77 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Local databases and exports
+*.sqlite3
+backend/data.json
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# Android generated files and local tools
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
+frontend/android/keystore.properties
+frontend/bundletool-all.jar
+
+# Temporary backups
+*.before-bg-removal
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python virtual environments and generated files
+**/venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases and data exports
+backend/db.sqlite3
+backend/data.json
+backend/clean_data.json
+backend/data_utf8.json
+
+# Secrets
+backend/.env
+backend/.env.*
+backend/firebase-service-account.json
+backend/firebase/serviceAccountKey.json
+
+# Frontend generated files
+frontend/node_modules/
+frontend/dist/
+frontend/android/.gradle/
+frontend/android/app/build/
+frontend/android/local.properties
+frontend/android/keystore.properties
+
+# Temporary files and backups
+*.before-bg-removal
+frontend/bundletool-all.jar
+frontend/android/android/
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log

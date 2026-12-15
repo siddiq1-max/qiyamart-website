@@ -1,0 +1,8 @@
+{
+  "appId": "com.qiyammart.app",
+  "appName": "Qiyam Mart",
+  "webDir": "dist",
+  "android": {
+    "useLegacyBridge": true
+  }
+}

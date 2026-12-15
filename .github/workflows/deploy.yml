@@ -1,0 +1,159 @@
+name: Deploy Qiyam Mart Backend
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: ap-south-1
+  ECR_REPOSITORY: qiyammart-backend
+  ECS_CLUSTER: qiyammart-cluster
+  ECS_SERVICE: qiyammart-backend-service
+  ECS_TASK_DEFINITION: qiyammart-backend-task
+  CONTAINER_NAME: qiyammart-backend-container
+
+jobs:
+  deploy:
+    name: Build and Deploy Backend
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # ---------------------------------------
+      # 1. Checkout repository
+      # ---------------------------------------
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ---------------------------------------
+      # 2. Configure AWS
+      # ---------------------------------------
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # ---------------------------------------
+      # 3. Login to Amazon ECR
+      # ---------------------------------------
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      # ---------------------------------------
+      # 4. Create image tag
+      # ---------------------------------------
+      - name: Set Docker image
+        id: image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        run: |
+          IMAGE_TAG=${GITHUB_SHA::7}
+          IMAGE_URI=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+
+          echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_OUTPUT
+          echo "IMAGE_URI=$IMAGE_URI" >> $GITHUB_OUTPUT
+
+          echo "Building image:"
+          echo "$IMAGE_URI"
+
+      # ---------------------------------------
+      # 5. Build Docker image
+      # ---------------------------------------
+      - name: Build Docker image
+        env:
+          IMAGE_URI: ${{ steps.image.outputs.IMAGE_URI }}
+        run: |
+          docker build \
+            -t $IMAGE_URI \
+            ./backend
+
+      # ---------------------------------------
+      # 6. Push Docker image to ECR
+      # ---------------------------------------
+      - name: Push Docker image
+        env:
+          IMAGE_URI: ${{ steps.image.outputs.IMAGE_URI }}
+        run: |
+          docker push $IMAGE_URI
+
+      # ---------------------------------------
+      # 7. Download current ECS task definition
+      # ---------------------------------------
+      - name: Download ECS task definition
+        run: |
+          aws ecs describe-task-definition \
+            --task-definition $ECS_TASK_DEFINITION \
+            --region $AWS_REGION \
+            --query taskDefinition \
+            > task-definition.json
+
+      # ---------------------------------------
+      # 8. Remove AWS generated fields
+      # ---------------------------------------
+      - name: Clean task definition
+        run: |
+          python - <<'PY'
+          import json
+
+          path = "task-definition.json"
+
+          with open(path, "r") as f:
+              data = json.load(f)
+
+          remove_fields = [
+              "taskDefinitionArn",
+              "revision",
+              "status",
+              "requiresAttributes",
+              "compatibilities",
+              "registeredAt",
+              "registeredBy"
+          ]
+
+          for field in remove_fields:
+              data.pop(field, None)
+
+          with open(path, "w") as f:
+              json.dump(data, f, indent=2)
+          PY
+
+      # ---------------------------------------
+      # 9. Update image in task definition
+      # ---------------------------------------
+      - name: Update task definition image
+        id: task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-definition.json
+          container-name: ${{ env.CONTAINER_NAME }}
+          image: ${{ steps.image.outputs.IMAGE_URI }}
+
+      # ---------------------------------------
+      # 10. Deploy to ECS
+      # ---------------------------------------
+      - name: Deploy to Amazon ECS
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.task-def.outputs.task-definition }}
+          service: ${{ env.ECS_SERVICE }}
+          cluster: ${{ env.ECS_CLUSTER }}
+          wait-for-service-stability: true
+
+      # ---------------------------------------
+      # 11. Deployment successful
+      # ---------------------------------------
+      - name: Deployment completed
+        run: |
+          echo "=========================================="
+          echo "Qiyam Mart Backend Deployment Successful"
+          echo "=========================================="
+          echo "Image: ${{ steps.image.outputs.IMAGE_URI }}"
+          echo "Cluster: $ECS_CLUSTER"
+          echo "Service: $ECS_SERVICE"
